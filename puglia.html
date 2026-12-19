@@ -495,9 +495,7 @@
     }
 
     .video-section {
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px solid #f0ece1;
+      margin: 14px 0 18px;
       display: none;
     }
 
@@ -660,17 +658,6 @@
           </div>
         </div>
         <p class="dish-desc" id="dish-desc"></p>
-        <div class="meta-grid">
-          <div class="meta-box">
-            <h4>Ingredienti chiave</h4>
-            <p id="dish-ingredients"></p>
-          </div>
-          <div class="meta-box">
-            <h4>Abbinamento consigliato</h4>
-            <p id="dish-pairing"></p>
-          </div>
-        </div>
-        <div class="other-dishes" id="other-dishes"></div>
         <div class="video-section" id="video-section">
           <div class="video-header">
             <h4>Video ricetta su YouTube</h4>
@@ -686,6 +673,17 @@
             ></iframe>
           </div>
         </div>
+        <div class="meta-grid">
+          <div class="meta-box">
+            <h4>Ingredienti chiave</h4>
+            <p id="dish-ingredients"></p>
+          </div>
+          <div class="meta-box">
+            <h4>Abbinamento consigliato</h4>
+            <p id="dish-pairing"></p>
+          </div>
+        </div>
+        <div class="other-dishes" id="other-dishes"></div>
       </div>
       <div class="popup-footer">
         <button class="nav-btn" id="prev-btn">&larr; Precedente</button>
@@ -931,7 +929,7 @@
       });
 
       if (info.youtubeId) {
-        recipeVideo.src = `https://www.youtube-nocookie.com/embed/${info.youtubeId}?rel=0`;
+        recipeVideo.src = `https://www.youtube.com/embed/${info.youtubeId}?rel=0`;
         recipeVideo.title = info.videoTitle || `Video ricetta: ${info.dish}`;
         videoLink.href = `https://www.youtube.com/watch?v=${info.youtubeId}`;
         videoSection.classList.add("visible");
