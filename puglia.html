@@ -346,7 +346,10 @@
     .popup-card {
       background: var(--card-bg);
       width: 100%;
-      max-width: 540px;
+      max-width: 560px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
       border-radius: 24px;
       overflow: hidden;
       box-shadow: var(--shadow-lg);
@@ -406,6 +409,8 @@
 
     .popup-body {
       padding: 24px 26px 22px;
+      overflow-y: auto;
+      flex: 1;
     }
 
     .dish-hero {
@@ -487,6 +492,62 @@
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
+    }
+
+    .video-section {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid #f0ece1;
+      display: none;
+    }
+
+    .video-section.visible {
+      display: block;
+    }
+
+    .video-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .video-header h4 {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--terracotta);
+    }
+
+    .video-link {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--adriatic);
+      text-decoration: none;
+    }
+
+    .video-link:hover {
+      text-decoration: underline;
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #111;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
     }
 
     .other-dishes-label {
@@ -610,6 +671,21 @@
           </div>
         </div>
         <div class="other-dishes" id="other-dishes"></div>
+        <div class="video-section" id="video-section">
+          <div class="video-header">
+            <h4>Video ricetta su YouTube</h4>
+            <a class="video-link" id="video-link" href="#" target="_blank" rel="noopener noreferrer">Apri su YouTube &nearr;</a>
+          </div>
+          <div class="video-wrapper">
+            <iframe
+              id="recipe-video"
+              title="Video ricetta"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
       </div>
       <div class="popup-footer">
         <button class="nav-btn" id="prev-btn">&larr; Precedente</button>
@@ -661,7 +737,9 @@
           "Il piatto simbolo di Bari e dell'intera regione: orecchiette fatte a mano sulla spianatoia di legno, tuffate nella stessa acqua delle cime di rapa e saltate in padella con aglio, olio extravergine d'oliva, filetti di acciuga e un pizzico di peperoncino.",
         ingredients: "Orecchiette fresche, cime di rapa, alici, aglio, olio EVO",
         pairing: "Gioia del Colle Primitivo DOC",
-        others: ["Riso, patate e cozze (Tiella)", "Spaghetti all'assassina", "Focaccia barese"]
+        others: ["Riso, patate e cozze (Tiella)", "Spaghetti all'assassina", "Focaccia barese"],
+        youtubeId: "A_fgDL0WjrQ",
+        videoTitle: "Orecchiette con cime di rapa — Ricetta su YouTube"
       },
       TA: {
         territory: "Arco Ionico e Valle d'Itria",
@@ -715,6 +793,9 @@
     const dishIngredients = document.getElementById("dish-ingredients");
     const dishPairing = document.getElementById("dish-pairing");
     const otherDishes = document.getElementById("other-dishes");
+    const videoSection = document.getElementById("video-section");
+    const recipeVideo = document.getElementById("recipe-video");
+    const videoLink = document.getElementById("video-link");
     const stepCounter = document.getElementById("step-counter");
     const closeBtn = document.getElementById("popup-close");
     const prevBtn = document.getElementById("prev-btn");
@@ -849,6 +930,16 @@
         otherDishes.appendChild(chip);
       });
 
+      if (info.youtubeId) {
+        recipeVideo.src = `https://www.youtube-nocookie.com/embed/${info.youtubeId}?rel=0`;
+        recipeVideo.title = info.videoTitle || `Video ricetta: ${info.dish}`;
+        videoLink.href = `https://www.youtube.com/watch?v=${info.youtubeId}`;
+        videoSection.classList.add("visible");
+      } else {
+        recipeVideo.src = "";
+        videoSection.classList.remove("visible");
+      }
+
       const idx = ORDER.indexOf(acr);
       stepCounter.textContent = `${idx + 1} di ${ORDER.length}`;
 
@@ -858,6 +949,7 @@
 
     function closePopup() {
       backdrop.classList.remove("open");
+      recipeVideo.src = "";
     }
 
     closeBtn.addEventListener("click", closePopup);
